@@ -1,5 +1,43 @@
 @import "tailwindcss";
 
+@theme {
+  --color-teal-5: #042F38;
+  --color-teal-4: #055A62;
+  --color-teal-3: #038387;
+  --color-teal-2: #00ABAB;
+  --color-teal-1: #29D6DE;
+
+  --color-gold-3: #A25837;
+  --color-gold-25: #AD6537;
+  --color-gold-2: #B97237;
+  --color-gold-1: #FFC03A;
+  --color-gold-0: #FFE7B4;
+
+  --color-green-3: #00785A;
+  --color-green-25: #008660;
+  --color-green-2: #009466;
+  --color-green-1: #00E78A;
+
+  --color-silver-3: #666379;
+  --color-silver-25: #767188;
+  --color-silver-2: #867F98;
+  --color-silver-1: #E6D3F3;
+
+  --color-blue-3: #26479B;
+  --color-blue-25: #2A4FA4;
+  --color-blue-2: #2D56AD;
+  --color-blue-1: #4683E5;
+
+  --color-pink-3: #A64550;
+  --color-pink-25: #B14C57;
+  --color-pink-2: #BC525E;
+  --color-pink-1: #FF7988;
+}
+
+html {
+  font-size: 18px;
+}
+
 * {
     font-family: var(--font-asap), sans-serif;
 }
@@ -18,7 +56,7 @@ p {
     font-style: normal;
     letter-spacing: 4%;
     line-height: 135%;
-    /* font-size: 16px; */
+    font-size: 18px;
 }
 
 h1 { font-size: 40px; font-weight: bold; }
@@ -71,12 +109,55 @@ nav > a {
     color: #FFC03A;
     text-decoration: none;
     margin: 0 20px;
+    transition: 0.2s;
 }
 
-nav > a {
+nav > a:hover {
     color: #ffdf98;
 }
 
 nav > a.active {
     color: #FFFFFF;
+}
+
+.session > div {
+  transition: 0.2s;
+}
+
+/* .sessions-container > div:first-child {
+  padding-top: calc(var(--spacing) * 20);
+  height: calc(var(--spacing) * 40);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+.module-0-sessions > .session:nth-child(odd) {  background-color: var(--color-gold-25); }
+.module-0-sessions > .session:nth-child(odd) > div { background-color: var(--color-gold-3); }
+.module-0-sessions > .session:nth-child(even) > div { background-color: var(--color-gold-25); }
+.module-0-sessions > .session > div:hover { background-color: var(--color-gold-2); }
+
+.module-1-sessions > .session:nth-child(odd) {  background-color: var(--color-green-25); }
+.module-1-sessions > .session:nth-child(odd) > div { background-color: var(--color-green-3); }
+.module-1-sessions > .session:nth-child(even) > div { background-color: var(--color-green-25); }
+.module-1-sessions > .session > div:hover { background-color: var(--color-green-2); }
+
+.module-2-sessions > .session:nth-child(odd) {  background-color: var(--color-silver-25); }
+.module-2-sessions > .session:nth-child(odd) > div { background-color: var(--color-silver-3); }
+.module-2-sessions > .session:nth-child(even) > div { background-color: var(--color-silver-25); }
+.module-2-sessions > .session > div:hover { background-color: var(--color-silver-2); }
+
+.module-3-sessions > .session:nth-child(odd) {  background-color: var(--color-blue-25); }
+.module-3-sessions > .session:nth-child(odd) > div { background-color: var(--color-blue-3); }
+.module-3-sessions > .session:nth-child(even) > div { background-color: var(--color-blue-25); }
+.module-3-sessions > .session > div:hover { background-color: var(--color-blue-2); }
+
+.module-4-sessions > .session:nth-child(odd) {  background-color: var(--color-pink-25); }
+.module-4-sessions > .session:nth-child(odd) > div { background-color: var(--color-pink-3); }
+.module-4-sessions > .session:nth-child(even) > div { background-color: var(--color-pink-25); }
+.module-4-sessions > .session > div:hover { background-color: var(--color-pink-2); } */
+
+.active-session {
+  background-color: var(--color-white) !important;
+  color: var(--color-teal-5);
+  border-radius: var(--radius-lg);
 }
