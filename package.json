@@ -19,7 +19,8 @@
     "next": "16.4.6",
     "postcss": "^8.5.32",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-h5-audio-player": "^3.10.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

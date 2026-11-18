@@ -71,8 +71,13 @@ h5 { font-size: 19px; }
 h6 { font-size: 16px; }
 
 img {
-    max-width: 100%;
-    max-height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.stars-bg img {
+  max-width: unset;
+  max-height: unset;
 }
 
 .wide {
@@ -100,7 +105,7 @@ nav {
     position: fixed;
     top: 0;
     display: flex;
-    height: 100px;
+    height: calc(var(--spacing) * 22);
     width: 100%;
     padding: 10px 20px;
     background-color: #042F38;
@@ -124,7 +129,8 @@ nav > a.active {
     color: #FFFFFF;
 }
 
-.morning-time { background: linear-gradient(to bottom, var(--color-teal-4), var(--color-teal-1)); }
+.module-view { background: linear-gradient(to bottom, var(--color-teal-5) 60%, var(--color-teal-4)); }
+.morning-time { background: linear-gradient(to bottom, var(--color-teal-4) 60%, var(--color-teal-2)); }
 .evening-time { background: linear-gradient(to bottom, var(--color-teal-5), var(--color-teal-4)); }
 
 .session > div {
@@ -151,6 +157,84 @@ nav > a.active {
 .module-5-icon:hover > * { fill: var(--color-pink-1); }
 .icon-button:hover > .module-5-icon > * { fill: var(--color-pink-1); }
 
+.back-circle-1 { background: linear-gradient(to bottom, var(--color-gold-1), #FFFFFF00);}
+.back-circle-2 { background: linear-gradient(to bottom, var(--color-green-1), #FFFFFF00);}
+.back-circle-3 { background: linear-gradient(to bottom, var(--color-silver-1), #FFFFFF00);}
+.back-circle-4 { background: linear-gradient(to bottom, var(--color-blue-1), #FFFFFF00);}
+.back-circle-5 { background: linear-gradient(to bottom, var(--color-pink-1), #FFFFFF00);}
+
 .status-1 {
   background: linear-gradient(135deg, #FFE7B400 50%, #FFE7B4 50%)
+}
+
+
+/* AUDIO STYLING */
+.my-audio.rhap_container {
+  background-color: transparent;
+  color: var(--color-white);
+  box-shadow: none;
+}
+
+.my-audio .rhap_stacked .rhap_controls-section {
+  margin-top: calc(var(--spacing) * 4);
+}
+
+.my-audio .rhap_progress-bar-show-download, .my-audio .rhap_volume-bar {
+  background-color: #ffffff80;
+}
+
+.my-audio .rhap_progress-filled {
+  background-color: var(--color-white);
+}
+
+.my-audio .rhap_volume-controls {
+  padding-right: 5px;
+}
+
+.my-audio .rhap_volume-bar-area {
+  padding-left: 2px;
+}
+
+.my-audio .rhap_progress-indicator, .my-audio .rhap_volume-indicator {
+  background-color: var(--color-white);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.my-audio .rhap_main-controls-button, .my-audio .rhap_time, .my-audio .rhap_volume-button {
+  color: var(--color-white);
+}
+
+.my-audio .rhap_main-controls-button:hover, .my-audio .rhap_volume-button:hover {
+  color: #FFFFFFdd;
+}
+
+.my-audio .rhap_additional-controls {
+  height: 0;
+  overflow: hidden;
+}
+
+/***********************/
+
+#module-container-container-container {
+  /* spacing down the scrren is 22 5    5 */
+  height: calc(100vh - var(--spacing) * 32);
+  transition: 0.6s;
+}
+
+#module-container-container {
+  /* spacing across the screen is 5 7 20 5    7 5 */
+  /* Which is 49 in total */
+  width: calc(100vw - var(--spacing) * 49);
+  transition: 0.6s;
+}
+
+@media (width >= 64rem) { 
+  #module-container-container-container {
+    height: 100%;
+  }
+
+  #module-container-container {
+    width: 32vw;
+  }
 }

@@ -54,3 +54,54 @@ export function ChevronIcon({ size = DEFAULT_SIZE, color = DEFAULT_COLOR, classN
         <polyline points="15 18 9 12 15 6"></polyline>
     </svg>
 }
+
+export function PlayIcon({ size = DEFAULT_SIZE, color = DEFAULT_COLOR, className }) {
+    return  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={"pl-[3px] " + className} fill={color} stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+    </svg>
+
+}
+
+export const PlayOIcon = (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="pl-[3px]" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+)
+
+export const PauseOIcon = (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="5" x2="8" y2="19"></line>
+        <line x1="16" y1="5" x2="16" y2="19"></line>
+    </svg>
+)
+
+export const Skip10ForwardOIcon = (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"  xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.5 10.5L16.9497 7.05025C14.2161 4.31658 9.78392 4.31658 7.05025 7.05025C4.31658 9.78392 4.31658 14.2161 7.05025 16.9497C8.41709 18.3166 10.2085 19 12 19M20.5 6L20.5 10.5H16" />
+        <path d="M21.5 16.75C21.5 18.2688 21 19.5 19.75 19.5C18.5 19.5 18 18.2688 18 16.75C18 15.2312 18.5 14 19.75 14C21 14 21.5 15.2312 21.5 16.75Z" strokeWidth="1"/>
+        <polyline points="16 19.5 16 14 14.5 15" strokeWidth="1"></polyline>
+    </svg>
+
+)
+
+
+export const Skip10BackwardOIcon = (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"  xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.5 10.5L7.05026 7.05025C9.78393 4.31658 14.2161 4.31658 16.9498 7.05025C19.6834 9.78392 19.6834 14.2161 16.9498 16.9497C15.5829 18.3166 13.7915 19 12 19M3.5 6L3.5 10.5H8"/>
+        <path d="M9 16.75C9 18.2688 8.5 19.5 7.25 19.5C6 19.5 5.5 18.2688 5.5 16.75C5.5 15.2312 6 14 7.25 14C8.5 14 9 15.2312 9 16.75Z" strokeWidth="1"/>
+        <polyline points="3.5 19.5 3.5 14 2 15" strokeWidth="1"></polyline>
+    </svg>
+)
+
+export const VolumeUpOIcon = (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+)
+
+export const VolumeXOIcon = (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+        <line x1="21" y1="9" x2="15" y2="15"></line>
+        <line x1="15" y1="9" x2="21" y2="15"></line>
+    </svg>
+)
