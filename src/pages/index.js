@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Nav from "@/components/nav";
 
 export default function Home() {
   return (
@@ -7,6 +8,9 @@ export default function Home() {
       <title>Pocket Pneuma</title>
       <meta name="viewport" content="width=device-width" />
     </Head>
+
+    <Nav />
+
     <div>
       <div id="intro">
         <img id="intro-swirl" src="/assets/bg/bg-swirl.svg" alt="" className="fixed right-0 bottom-0 max-w-[80vw] z-0"/>

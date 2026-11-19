@@ -2,6 +2,7 @@
 
 @theme {
   --color-teal-5: #042F38;
+  --color-teal-45: #084450;
   --color-teal-4: #055A62;
   --color-teal-3: #038387;
   --color-teal-2: #00ABAB;
@@ -39,7 +40,7 @@
 
 html {
   font-size: 18px;
-  /* color: #68ffc3; */
+   /* color: #084450; */
 }
 
 * {
@@ -219,7 +220,6 @@ nav > a.active {
 #module-container-container-container {
   /* spacing down the scrren is 22 5    5 */
   height: calc(100vh - var(--spacing) * 32);
-  transition: 0.6s;
 }
 
 #module-container-container {
