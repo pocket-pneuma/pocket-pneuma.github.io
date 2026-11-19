@@ -224,17 +224,17 @@ function updateSessionStatus(currentId, newStatus, sessionStatus, setSessionStat
   newSessionStatus[currentId.module].days[currentId.day][currentId.time] = newStatus;
   let allTrue = false;
   let hasTrue = false;
-  for (let day in newSessionStatus[currentId.module].days) {
+  for (let day of newSessionStatus[currentId.module].days) {
     allTrue = allTrue && day[0] && day[1];
     hasTrue = hasTrue || day[0] || day[1];
   }
 
   if (allTrue && hasTrue) {
-    newSessionStatus[currentId.module].status = 0;
+    newSessionStatus[currentId.module].status = 2;
   } else if (hasTrue) {
     newSessionStatus[currentId.module].status = 1;
   } else {
-    newSessionStatus[currentId.module].status = 2;
+    newSessionStatus[currentId.module].status = 0;
   }
 
   setSessionStatus([...newSessionStatus]);
