@@ -4,7 +4,7 @@ import { Collapse, List, Switch } from "@mui/material";
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
 import Nav from "@/components/nav";
-import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon, ChevronIcon, PlayIcon, ListIcon,
+import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon, ChevronIcon, PlayIcon, PlayOutlineIcon, ListIcon,
          PlayOIcon, PauseOIcon, Skip10BackwardOIcon, Skip10ForwardOIcon, VolumeUpOIcon, VolumeXOIcon } from "@/components/icons";
 
 
@@ -113,7 +113,11 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
                       <p>Morning</p>
                       { currentDay && (currentId.time == 0) ? 
                         <div className="ml-auto -mr-[2px]" aria-label="Playing...">
-                          <PlayIcon size={25} color={moduleData.colorHex} />
+                          {sessionStatus.days[idx][0] ? 
+                            <PlayIcon size={25} color={moduleData.colorHex} />
+                            : 
+                            <PlayOutlineIcon size={25} color={moduleData.colorHex} />
+                          }
                         </div>
                         :
                         <Complete status={sessionStatus.days[idx][0] ? 2 : 0} className="ml-auto" />
@@ -129,7 +133,11 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
                       <p>Evening</p>
                       { currentDay && (currentId.time == 1) ? 
                         <div className="ml-auto -mr-[2px]" aria-label="Playing...">
-                          <PlayIcon size={25} color={moduleData.colorHex} />
+                          {sessionStatus.days[idx][1] ? 
+                            <PlayIcon size={25} color={moduleData.colorHex} />
+                            : 
+                            <PlayOutlineIcon size={25} color={moduleData.colorHex} />
+                          }
                         </div>
                         :
                         <Complete status={sessionStatus.days[idx][1] ? 2 : 0} className="ml-auto" />
@@ -147,13 +155,109 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
   )
 }
 
-function SettingsPanel({visible, currentId, setCurrentId}) {
+function SettingsPanel({visible, moduleData, setCurrentId, sessionStatus, setSessionStatus}) {
+  const [selectedModuleId, setSelectedModuleId] = useState(0);
+  const [selectedDayId, setSelectedDayId] = useState("00");
+
+  useEffect(() => {
+    if (!visible) {
+      const latestSession = findLatestSession(sessionStatus);
+      setSelectedModuleId(latestSession.module);
+      setSelectedDayId(`${latestSession.day}${latestSession.time}`);
+    }
+  }, [sessionStatus])
+
+  function setProgress(e) {
+    e.preventDefault();
+    const newSessionStatus = [
+      { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
+      { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
+      { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
+      { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
+      { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
+    ]
+
+    const newDayId = parseInt(selectedDayId[0]);
+    const newTimeId = parseInt(selectedDayId[1]);
+
+    for (let moduleIdx = 0; moduleIdx <= selectedModuleId; moduleIdx++) {
+      let dayIdx = 0;
+      for (dayIdx = 0; dayIdx < 6; dayIdx++) {
+        if ((moduleIdx == selectedModuleId) && (dayIdx == newDayId)) {
+
+          if (newTimeId == 0) {
+            break;
+          }
+          if (newTimeId == 1) {
+            newSessionStatus[moduleIdx].days[dayIdx][0] = true;
+            break;
+          }
+
+        }
+
+        newSessionStatus[moduleIdx].days[dayIdx][0] = true;
+        newSessionStatus[moduleIdx].days[dayIdx][1] = true;
+      }
+
+      if ((dayIdx == 6) && (moduleIdx < selectedModuleId)) {
+        newSessionStatus[moduleIdx].status = 2;
+      } else if (moduleIdx == selectedModuleId) {
+        if (dayIdx == 0) {
+          if (newSessionStatus[moduleIdx].days[dayIdx][0]) {
+            newSessionStatus[moduleIdx].status = 1;
+          }
+        } else {
+          newSessionStatus[moduleIdx].status = 1;
+        }
+        
+      }
+    }
+
+    const newCurrentId = {module: selectedModuleId, day: newDayId, time: newTimeId};
+
+    setSessionStatus(newSessionStatus);
+    setCurrentId(newCurrentId);
+    
+  }
+
   return (
     <SlidePanel visible={visible} className="bg-teal-3">
       <div className="p-5">
         <h2>Settings</h2>
-        <div>
-          <p>Set Progress</p>
+        <div className="mt-2">
+          <p className="font-bold">Set Progress</p>
+          <form onSubmit={setProgress} className="flex flex-wrap items-end">
+            <div className="mr-4">
+              <label htmlFor="module-select" className="text-sm">Module</label>
+              <br/>
+              <select id="module-select" name="module-select" 
+                      className="py-2 px-3 border-white/50 border-3 rounded-lg duration-200 cursor-pointer hover:border-white/75 active:opacity-80"
+                      value={selectedModuleId} onChange={e => { setSelectedModuleId(e.target.value); setSelectedDayId("00"); }}>
+                { moduleData.map((module, idx) => {
+                  return <option key={"module-" + idx} value={idx}>{module.name}</option>
+                })}
+              </select>
+            </div>
+
+            <div className="mr-4">
+              <label htmlFor="day-select" className="text-sm">Session</label>
+              <br />
+              <select id="day-select" name="day-select" 
+                      className="py-2 px-3 border-white/50 border-3 rounded-lg duration-200 cursor-pointer hover:border-white/75 active:opacity-80"
+                      value={selectedDayId} onChange={e => { setSelectedDayId(e.target.value); }}
+                      >
+                { moduleData[selectedModuleId].days.map((day, idx) => {
+                  return <>
+                    <option key={"day-" + idx + "-0"} value={idx + "0"}>{day.name}, Morning</option>
+                    <option key={"day-" + idx + "-1"} value={idx + "1"}>{day.name}, Evening</option>
+                  </>
+                })}
+              </select>
+            </div>
+
+            <input type="submit" value="Set selected to active session" className="mt-2 py-2 px-3 bg-teal-45 rounded-lg duration-200 cursor-pointer hover:bg-teal-5 active:bg-teal-4"  />
+            <span className="text-sm mt-1">This will mark all sessions prior to the selected session as complete.</span>
+          </form>
         </div>
       </div>
     </SlidePanel>
@@ -193,41 +297,79 @@ function SlidePanel({visible, children, className}) {
   )
 }
 
-function AudioController({audioInfo, currentId, sessionStatus, setSessionStatus}) {
-  useEffect(() => {
-    const additionalControls = document.getElementsByClassName("rhap_additional-controls")[0].children;
-    for (let control of additionalControls) {
-      control.disabled = true;
-    }
-  })
+function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
+  
 
   function handleOnEnd() {
     updateSessionStatus(currentId, true, sessionStatus, setSessionStatus);
   }
 
-  return (<div className="p-3 py-4 rounded-lg bg-teal-4 w-full">
-      <AudioPlayer
-        src={`/${audioInfo.audio}`}
-        autoPlayAfterSrcChange={false}
-        className="my-audio"
-        customIcons={{ play: PlayOIcon, pause: PauseOIcon, 
-                       forward: Skip10ForwardOIcon, rewind: Skip10BackwardOIcon,
-                       volume: VolumeUpOIcon, volumeMute: VolumeXOIcon }}
-        progressJumpSteps={{ backward: 10000, forward: 10000 }}
-        onEnded={handleOnEnd}
-      />
-    </div>)
+  const completed = sessionStatus[currentId.module].days[currentId.day][currentId.time];
+
+  const completeButton = (<button type="button" 
+                                  aria-label={completed ? "Mark current session as incomplete" : "Mark current session as complete"}
+                                  className={`rounded-full border-3 border-gold-0 size-5 cursor-pointer duration-200 hover:opacity-80 ${completed && "bg-gold-0"}`}
+                                  onClick={() => {updateSessionStatus(currentId, !completed, sessionStatus, setSessionStatus)}}></button>)
+
+  return (<>
+    <div className="relative w-full z-0">
+
+      <div className="relative w-90 mx-auto">
+        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
+        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
+        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
+        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
+        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
+      </div>
+
+      <div className="relative w-full max-w-120 py-15 mx-auto z-1">
+        <div className="w-full text-center border-b-4 border-white/50 p-3">
+          <p className="font-bold">{audioInfo.module}</p>
+          <h2 className="pb-1">{audioInfo.day}</h2>
+          <p>{audioInfo.time == 0 ? "Morning" : "Evening"}</p>
+        </div>
+
+        <div>
+
+        </div>
+      </div>
+    </div>
+
+    <div className="w-full max-w-150 z-1">
+      <div className="p-3 py-4 rounded-lg bg-teal-4 w-full">
+        <AudioPlayer
+          src={`/${audioInfo.audio}`}
+          autoPlayAfterSrcChange={false}
+          className="my-audio"
+          customIcons={{ play: PlayOIcon, pause: PauseOIcon, 
+                        forward: Skip10ForwardOIcon, rewind: Skip10BackwardOIcon,
+                        volume: VolumeUpOIcon, volumeMute: VolumeXOIcon }}
+          progressJumpSteps={{ backward: 10000, forward: 10000 }}
+          customAdditionalControls={[completeButton]}
+          onEnded={handleOnEnd}
+        />
+      </div>
+    </div>
+  </>)
 }
 
 function updateSessionStatus(currentId, newStatus, sessionStatus, setSessionStatus) {
   const newSessionStatus = sessionStatus;
   newSessionStatus[currentId.module].days[currentId.day][currentId.time] = newStatus;
-  let allTrue = false;
+
+
+  let allTrue = true;
   let hasTrue = false;
   for (let day of newSessionStatus[currentId.module].days) {
     allTrue = allTrue && day[0] && day[1];
     hasTrue = hasTrue || day[0] || day[1];
+    console.log(day);
+    console.log(allTrue);
+    console.log(hasTrue);
   }
+
+  console.log(newSessionStatus[currentId.module]);
+  
 
   if (allTrue && hasTrue) {
     newSessionStatus[currentId.module].status = 2;
@@ -238,6 +380,20 @@ function updateSessionStatus(currentId, newStatus, sessionStatus, setSessionStat
   }
 
   setSessionStatus([...newSessionStatus]);
+}
+
+function findLatestSession(sessionStatus) {
+  for (let moduleIdx = 0; moduleIdx < 6; moduleIdx++) {
+    for (let dayIdx = 0; dayIdx < 6; dayIdx++) {
+      if (!sessionStatus[moduleIdx].days[dayIdx][0]) {
+        return {module: moduleIdx, day: dayIdx, time: 0};
+      }
+      if (!sessionStatus[moduleIdx].days[dayIdx][1]) {
+        return {module: moduleIdx, day: dayIdx, time: 1};
+      }
+    }
+  }
+  return {module: 5, day: 5, time: 1};
 }
 
 export default function Listen() {
@@ -257,7 +413,7 @@ export default function Listen() {
     {
       name: "Module 1",
       color: "gold",
-      colorHex: "#FFC03A",
+      colorHex: "#B97237",
       days: [
         { name: "Session 1", time: 0, morning: "city-quiet.mp3", evening: "city-combat.mp3"},
         { name: "Session 2", time: 1, morning: "", evening: "" },
@@ -270,7 +426,7 @@ export default function Listen() {
     {
       name: "Module 2",
       color: "green",
-      colorHex: "#00E78A",
+      colorHex: "#009466",
       days: [
         { name: "Session 1", time: 0, morning: "", evening: "" },
         { name: "Session 2", time: 1, morning: "", evening: "" },
@@ -283,7 +439,7 @@ export default function Listen() {
     {
       name: "Module 3",
       color: "silver",
-      colorHex: "#E6D3F3",
+      colorHex: "#867F98",
       days: [
         { name: "Session 1", time: 0, morning: "", evening: "" },
         { name: "Session 2", time: 1, morning: "", evening: "" },
@@ -296,7 +452,7 @@ export default function Listen() {
     {
       name: "Module 4",
       color: "blue",
-      colorHex: "#4683E5",
+      colorHex: "#2D56AD",
       days: [
         { name: "Session 1", time: 0, morning: "", evening: "" },
         { name: "Session 2", time: 1, morning: "", evening: "" },
@@ -309,7 +465,7 @@ export default function Listen() {
     {
       name: "Module 5",
       color: "pink",
-      colorHex: "#FF7988",
+      colorHex: "#BC525E",
       days: [
         { name: "Session 1", time: 0, morning: "", evening: "" },
         { name: "Session 2", time: 1, morning: "", evening: "" },
@@ -326,22 +482,7 @@ export default function Listen() {
     if (localSessionStatus) {
       setSessionStatus(localSessionStatus);
 
-      let found = false;
-      for (let moduleIdx = 0; moduleIdx < 5; moduleIdx++) {
-        for (let dayIdx = 0; dayIdx < 6; dayIdx++) {
-          if (!localSessionStatus[moduleIdx].days[dayIdx][0]) {
-            setCurrentId({module: moduleIdx, day: dayIdx, time: 0});
-            found = true;
-            break;
-          }
-          if (!localSessionStatus[moduleIdx].days[dayIdx][1]) {
-            setCurrentId({module: moduleIdx, day: dayIdx, time: 1});
-            found = true;
-            break;
-          }
-        }
-        if (found) {break;}
-      }
+      setCurrentId(findLatestSession(localSessionStatus))
     }
     
   }, [])
@@ -461,7 +602,7 @@ export default function Listen() {
                     <ModuleList visible={moduleId == 2} moduleData={moduleData[2]} sessionStatus={sessionStatus[2]} moduleId={2} currentId={currentId} setCurrentId={setCurrentId} />
                     <ModuleList visible={moduleId == 3} moduleData={moduleData[3]} sessionStatus={sessionStatus[3]} moduleId={3} currentId={currentId} setCurrentId={setCurrentId} />
                     <ModuleList visible={moduleId == 4} moduleData={moduleData[4]} sessionStatus={sessionStatus[4]} moduleId={4} currentId={currentId} setCurrentId={setCurrentId} />
-                    <SettingsPanel visible={moduleId == null} currentId={currentId} setCurrentId={setCurrentId} />
+                    <SettingsPanel visible={moduleId == null} moduleData={moduleData} setCurrentId={setCurrentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
                   </div>
                 </div>
               </div>
@@ -510,32 +651,7 @@ export default function Listen() {
           </div>
 
           <div className="relative w-full h-full grid grid-rows-[auto_min-content] place-items-center">
-            <div className="relative w-full z-0">
-
-              <div className="relative w-90 mx-auto">
-                <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
-                <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
-                <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
-                <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
-                <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
-              </div>
-
-              <div className="relative w-full max-w-120 py-15 mx-auto z-1">
-                <div className="w-full text-center border-b-4 border-white/50 p-3">
-                  <p className="font-bold">{audioInfo.module}</p>
-                  <h2 className="pb-1">{audioInfo.day}</h2>
-                  <p>{audioInfo.time == 0 ? "Morning" : "Evening"}</p>
-                </div>
-
-                <div>
-
-                </div>
-              </div>
-            </div>
-
-            <div className="w-full max-w-150 z-1">
-              <AudioController audioInfo={audioInfo} currentId={currentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
-            </div>
+            <AudioPanel audioInfo={audioInfo} currentId={currentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
           </div>
 
         </div>

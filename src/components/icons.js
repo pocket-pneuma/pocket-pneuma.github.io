@@ -56,7 +56,13 @@ export function ChevronIcon({ size = DEFAULT_SIZE, color = DEFAULT_COLOR, classN
 }
 
 export function PlayIcon({ size = DEFAULT_SIZE, color = DEFAULT_COLOR, className }) {
-    return <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={"pl-[3px] " + className} fill={color} stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    return <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={"pl-[3px] " + className} fill={color} stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+    </svg>
+}
+
+export function PlayOutlineIcon({ size = DEFAULT_SIZE, color = DEFAULT_COLOR, className }) {
+    return <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={"pl-[3px] " + className} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
     </svg>
 }
