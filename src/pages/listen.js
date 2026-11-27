@@ -299,7 +299,6 @@ function SlidePanel({visible, children, className}) {
 
 function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
   
-
   function handleOnEnd() {
     updateSessionStatus(currentId, true, sessionStatus, setSessionStatus);
   }
@@ -311,46 +310,64 @@ function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
                                   className={`rounded-full border-3 border-gold-0 size-5 cursor-pointer duration-200 hover:opacity-80 ${completed && "bg-gold-0"}`}
                                   onClick={() => {updateSessionStatus(currentId, !completed, sessionStatus, setSessionStatus)}}></button>)
 
-  return (<>
-    <div className="relative w-full z-0">
+  return (
+    <div className="max-h-full min-h-0 relative grid grid-min-b place-items-center">
+      <div className="relative min-h-0 h-full grid grid-min-t">
 
-      <div className="relative w-90 mx-auto">
-        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
-        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
-        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
-        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
-        <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
-      </div>
+        
 
-      <div className="relative w-full max-w-120 py-15 mx-auto z-1">
-        <div className="w-full text-center border-b-4 border-white/50 p-3">
-          <p className="font-bold">{audioInfo.module}</p>
-          <h2 className="pb-1">{audioInfo.day}</h2>
-          <p>{audioInfo.time == 0 ? "Morning" : "Evening"}</p>
+      
+        <div className="w-full text-center p-3 z-0">
+          <div className="relative w-90 mx-auto z-0">
+            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
+            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
+            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
+            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
+            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
+          </div>
+          <div className="relative pt-12 z-1">
+            <p className="font-bold">{audioInfo.module}</p>
+            <h2 className="pb-1">{audioInfo.day}</h2>
+            <p>{audioInfo.time == 0 ? "Morning" : "Evening"}</p>
+          </div>
         </div>
 
-        <div>
+        <div className="relative max-w-130 p-7 pb-24 border-t-4 border-white/50 overflow-y-auto scrollbar-none z-1">
+            <p>
+              <span className="read">Welcome to Pocket Pneuma!
+              <br /><br/>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span> Morbi eu neque sed turpis lacinia lacinia. Curabitur vitae tellus sagittis, iaculis eros a, volutpat augue. In ac blandit ex. Nulla facilisi. Pellentesque pharetra tellus in ex viverra interdum. In lobortis justo ut laoreet lacinia. Mauris congue porttitor risus at pulvinar. Integer at lorem suscipit, efficitur lectus ut, posuere lorem.
+              <br /><br/>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu neque sed turpis lacinia lacinia. Curabitur vitae tellus sagittis, iaculis eros a, volutpat augue. In ac blandit ex. Nulla facilisi. Pellentesque pharetra tellus in ex viverra interdum. In lobortis justo ut laoreet lacinia. Mauris congue porttitor risus at pulvinar. Integer at lorem suscipit, efficitur lectus ut, posuere lorem.
+              <br /><br/>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu neque sed turpis lacinia lacinia. Curabitur vitae tellus sagittis, iaculis eros a, volutpat augue. In ac blandit ex. Nulla facilisi. Pellentesque pharetra tellus in ex viverra interdum. In lobortis justo ut laoreet lacinia. Mauris congue porttitor risus at pulvinar. Integer at lorem suscipit, efficitur lectus ut, posuere lorem.
+              <br /><br/>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu neque sed turpis lacinia lacinia. Curabitur vitae tellus sagittis, iaculis eros a, volutpat augue. In ac blandit ex. Nulla facilisi. Pellentesque pharetra tellus in ex viverra interdum. In lobortis justo ut laoreet lacinia. Mauris congue porttitor risus at pulvinar. Integer at lorem suscipit, efficitur lectus ut, posuere lorem.
+            
+            </p>
+          
+        </div>
+        <div className="deep-trans-gradient h-6 w-full absolute bottom-0 z-2"></div>
+        
+      </div>
 
+      <div className="w-full max-w-150 z-1">
+        <div className="p-3 py-4 rounded-lg bg-teal-4 w-full">
+          <AudioPlayer
+            src={`/${audioInfo.audio}`}
+            autoPlayAfterSrcChange={false}
+            className="my-audio"
+            customIcons={{ play: PlayOIcon, pause: PauseOIcon, 
+                          forward: Skip10ForwardOIcon, rewind: Skip10BackwardOIcon,
+                          volume: VolumeUpOIcon, volumeMute: VolumeXOIcon }}
+            progressJumpSteps={{ backward: 10000, forward: 10000 }}
+            customAdditionalControls={[completeButton]}
+            onEnded={handleOnEnd}
+          />
         </div>
       </div>
     </div>
-
-    <div className="w-full max-w-150 z-1">
-      <div className="p-3 py-4 rounded-lg bg-teal-4 w-full">
-        <AudioPlayer
-          src={`/${audioInfo.audio}`}
-          autoPlayAfterSrcChange={false}
-          className="my-audio"
-          customIcons={{ play: PlayOIcon, pause: PauseOIcon, 
-                        forward: Skip10ForwardOIcon, rewind: Skip10BackwardOIcon,
-                        volume: VolumeUpOIcon, volumeMute: VolumeXOIcon }}
-          progressJumpSteps={{ backward: 10000, forward: 10000 }}
-          customAdditionalControls={[completeButton]}
-          onEnded={handleOnEnd}
-        />
-      </div>
-    </div>
-  </>)
+  )
 }
 
 function updateSessionStatus(currentId, newStatus, sessionStatus, setSessionStatus) {
@@ -531,7 +548,7 @@ export default function Listen() {
       
 
 
-      <div className="lg:grid lg:grid-cols-[min-content_auto] w-full p-5 pt-27 h-full">
+      <div className="grid lg:grid-cols-[min-content_auto] min-h-0 w-full p-5 pt-27 h-full">
         <button type="button" 
                 className={`fixed block p-4 rounded-lg cursor-pointer duration-400 ease-in-out size-17 z-15
                             ${listView ? "opacity-0" : "opacity-100"} 
@@ -612,9 +629,7 @@ export default function Listen() {
           </div>
         </Collapse>
 
-        
-
-        <div className="relative h-full z-10">
+        <div className="min-h-0 relative z-10">
 
           <div>
             <div className="size-full fixed top-0 left-0">
@@ -638,11 +653,11 @@ export default function Listen() {
             </div>
 
             <div className="size-full fixed top-0 left-0">            
-              <div className={`size-full fixed duration-600 ${currentId.time == 0 ? "top-0" : "top-100"}`}>
+              <div className={`size-full fixed duration-600 ${currentId.time == 0 ? listView ? "top-0" : "-top-10" : "top-50"}`}>
                 <img className="absolute bottom-10 -right-45 xl:-right-25 duration-600" src="/assets/bg/sun.svg" alt="" />
               </div>
               
-              <div className="w-full fixed bottom-0 lg:-bottom-10 right-0 duration-600">
+              <div className={`w-full fixed right-0 duration-600 ${listView ? "-bottom-10" : "bottom-0"}`}>
                 <svg width="1728" height="282" viewBox="0 0 1728 282" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M6.6145e-05 103.291C197.5 103.291 1039.5 0 1728 0C1728 106.57 1728 282 1728 282H6.6145e-05C6.6145e-05 282 -8.26812e-05 211.5 6.6145e-05 103.291Z" fill="#042F38"/>
                 </svg>
@@ -650,9 +665,7 @@ export default function Listen() {
             </div>
           </div>
 
-          <div className="relative w-full h-full grid grid-rows-[auto_min-content] place-items-center">
-            <AudioPanel audioInfo={audioInfo} currentId={currentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
-          </div>
+          <AudioPanel audioInfo={audioInfo} currentId={currentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
 
         </div>
 

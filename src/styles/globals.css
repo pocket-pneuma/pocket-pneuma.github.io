@@ -158,11 +158,11 @@ nav > a.active {
 .module-5-icon:hover > * { fill: var(--color-pink-1); }
 .icon-button:hover > .module-5-icon > * { fill: var(--color-pink-1); }
 
-.back-circle-1 { background: linear-gradient(to bottom, var(--color-gold-1), #FFFFFF00);}
-.back-circle-2 { background: linear-gradient(to bottom, var(--color-green-1), #FFFFFF00);}
-.back-circle-3 { background: linear-gradient(to bottom, var(--color-silver-1), #FFFFFF00);}
-.back-circle-4 { background: linear-gradient(to bottom, var(--color-blue-1), #FFFFFF00);}
-.back-circle-5 { background: linear-gradient(to bottom, var(--color-pink-1), #FFFFFF00);}
+.back-circle-1 { background: linear-gradient(to bottom, var(--color-gold-1), #FFFFFF00 70%);}
+.back-circle-2 { background: linear-gradient(to bottom, var(--color-green-1), #FFFFFF00 70%);}
+.back-circle-3 { background: linear-gradient(to bottom, var(--color-silver-1), #FFFFFF00 70%);}
+.back-circle-4 { background: linear-gradient(to bottom, var(--color-blue-1), #FFFFFF00 70%);}
+.back-circle-5 { background: linear-gradient(to bottom, var(--color-pink-1), #FFFFFF00 70%);}
 
 .status-1 {
   background: linear-gradient(135deg, #FFE7B400 50%, #FFE7B4 50%)
@@ -237,4 +237,20 @@ nav > a.active {
   #module-container-container {
     width: 32vw;
   }
+}
+
+.grid-min-b {
+  grid-template-rows: minmax(0, 1fr) min-content;
+}
+
+.grid-min-t {
+  grid-template-rows: min-content minmax(0, 1fr);
+}
+
+.deep-trans-gradient {
+  background: linear-gradient(to bottom, #FFFFFF00, var(--color-teal-5));
+}
+
+.read {
+  color: var(--color-gold-0);
 }
