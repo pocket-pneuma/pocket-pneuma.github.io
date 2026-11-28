@@ -4,7 +4,7 @@ import { Collapse, List, Switch } from "@mui/material";
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
 import Nav from "@/components/nav";
-import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon, ChevronIcon, PlayIcon, PlayOutlineIcon, ListIcon,
+import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon, ChevronIcon, PlayIcon, PlayOutlineIcon, ListIcon, SettingsIcon, 
          PlayOIcon, PauseOIcon, Skip10BackwardOIcon, Skip10ForwardOIcon, VolumeUpOIcon, VolumeXOIcon } from "@/components/icons";
 
 
@@ -298,9 +298,14 @@ function SlidePanel({visible, children, className}) {
 }
 
 function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
-  
+  const [onCurrentTime, setOnCurrentTime] = useState(true);
+
   function handleOnEnd() {
     updateSessionStatus(currentId, true, sessionStatus, setSessionStatus);
+  }
+
+  function jumpToCurrent() {
+
   }
 
   const completed = sessionStatus[currentId.module].days[currentId.day][currentId.time];
@@ -312,10 +317,7 @@ function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
 
   return (
     <div className="max-h-full min-h-0 relative grid grid-min-b place-items-center">
-      <div className="relative min-h-0 h-full grid grid-min-t">
-
-        
-
+      <div className="relative w-full min-h-0 h-full max-w-150 grid grid-min-t justify-items-center">
       
         <div className="w-full text-center p-3 z-0">
           <div className="relative w-90 mx-auto z-0">
@@ -348,7 +350,13 @@ function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
           
         </div>
         <div className="deep-trans-gradient h-6 w-full absolute bottom-0 z-2"></div>
-        
+
+        <button type="button"
+          className={`${onCurrentTime ? "hidden" : "block"} bg-teal-4 duration-400 cursor-pointer hover:bg-teal-3 active:bg-teal-2 py-2 px-3 rounded-lg mb-2 absolute bottom-0 right-0 z-3`}
+          onClick={jumpToCurrent}
+        >
+          Jump to current time
+        </button>
       </div>
 
       <div className="w-full max-w-150 z-1">
@@ -609,7 +617,7 @@ export default function Listen() {
                     <button type="button" className={`mt-auto ${iconClass} ${moduleId == null && "bg-teal-4"}`}
                             aria-label="Settings"
                             onClick={() => changeModule(null)}>
-                      Sett
+                      <SettingsIcon size={54} color={"#FFFFFF"} className="p-2"/>
                     </button>
                   </div>
 
