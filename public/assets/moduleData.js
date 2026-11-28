@@ -1,0 +1,67 @@
+export const moduleData = [
+  {
+    name: "Orienting",
+    color: "gold",
+    colorHex: ["#FFE7B4", "#FFC03A", "#B97237", "#AD6537", "#A25837"],
+    days: [
+      { name: "Session 1", time: 0, morning: "", evening: "" },
+      { name: "Session 2", time: 1, morning: "", evening: "" },
+      { name: "Session 3", time: 0, morning: "", evening: "" },
+      { name: "Session 4", time: 1, morning: "", evening: "" },
+      { name: "Session 5", time: 1, morning: "", evening: "" },
+      { name: "Session 6", time: 1, morning: "", evening: "" },
+    ],
+  },
+  {
+    name: "Resisting Urges",
+    color: "green",
+    colorHex: ["#68ffc3", "#00E78A", "#009466", "#008660", "#00785A"],
+    days: [
+      { name: "Session 1", time: 0, morning: "", evening: "" },
+      { name: "Session 2", time: 1, morning: "", evening: "" },
+      { name: "Session 3", time: 0, morning: "", evening: "" },
+      { name: "Session 4", time: 1, morning: "", evening: "" },
+      { name: "Session 5", time: 1, morning: "", evening: "" },
+      { name: "Session 6", time: 1, morning: "", evening: "" },
+    ],
+  },
+  {
+    name: "Types Of Prayer",
+    color: "silver",
+    colorHex: ["#FFFFFF", "#E6D3F3", "#867F98", "#767188", "#666379"],
+    days: [
+      { name: "Session 1", time: 0, morning: "", evening: "" },
+      { name: "Session 2", time: 1, morning: "", evening: "" },
+      { name: "Session 3", time: 0, morning: "", evening: "" },
+      { name: "Session 4", time: 1, morning: "", evening: "" },
+      { name: "Session 5", time: 1, morning: "", evening: "" },
+      { name: "Session 6", time: 1, morning: "", evening: "" },
+    ],
+  },
+  {
+    name: "Cultivating Stillness",
+    color: "blue",
+    colorHex: ["#89b6ff", "#4683E5", "#2D56AD", "#2A4FA4", "#26479B"],
+    days: [
+      { name: "Session 1", time: 0, morning: "", evening: "" },
+      { name: "Session 2", time: 1, morning: "", evening: "" },
+      { name: "Session 3", time: 0, morning: "", evening: "" },
+      { name: "Session 4", time: 1, morning: "", evening: "" },
+      { name: "Session 5", time: 1, morning: "", evening: "" },
+      { name: "Session 6", time: 1, morning: "", evening: "" },
+    ],
+  },
+  {
+    name: "Receiving God",
+    color: "pink",
+    colorHex: ["#ffb9c1", "#FF7988", "#BC525E", "#B14C57", "#A64550"],
+    days: [
+      { name: "Session 1", time: 0, morning: "", evening: "" },
+      { name: "Session 2", time: 1, morning: "", evening: "" },
+      { name: "Session 3", time: 0, morning: "", evening: "" },
+      { name: "Session 4", time: 1, morning: "", evening: "" },
+      { name: "Session 5", time: 1, morning: "", evening: "" },
+      { name: "Session 6", time: 1, morning: "", evening: "" },
+    ],
+  },
+];

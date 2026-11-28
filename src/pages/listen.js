@@ -1,11 +1,13 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
-import { Collapse, List, Switch } from "@mui/material";
+import { Collapse, Slider } from "@mui/material";
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
 import Nav from "@/components/nav";
-import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon, ChevronIcon, PlayIcon, PlayOutlineIcon, ListIcon, SettingsIcon, 
+import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon,
+         ChevronIcon, PlayIcon, PlayOutlineIcon, ListIcon, SettingsIcon, 
          PlayOIcon, PauseOIcon, Skip10BackwardOIcon, Skip10ForwardOIcon, VolumeUpOIcon, VolumeXOIcon } from "@/components/icons";
+import { moduleData } from "../../public/assets/moduleData";
 
 
 function loadFromLocal() {
@@ -114,9 +116,9 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
                       { currentDay && (currentId.time == 0) ? 
                         <div className="ml-auto -mr-[2px]" aria-label="Playing...">
                           {sessionStatus.days[idx][0] ? 
-                            <PlayIcon size={25} color={moduleData.colorHex} />
+                            <PlayIcon size={25} color={moduleData.colorHex[1]} />
                             : 
-                            <PlayOutlineIcon size={25} color={moduleData.colorHex} />
+                            <PlayOutlineIcon size={25} color={moduleData.colorHex[1]} />
                           }
                         </div>
                         :
@@ -134,9 +136,9 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
                       { currentDay && (currentId.time == 1) ? 
                         <div className="ml-auto -mr-[2px]" aria-label="Playing...">
                           {sessionStatus.days[idx][1] ? 
-                            <PlayIcon size={25} color={moduleData.colorHex} />
+                            <PlayIcon size={25} color={moduleData.colorHex[1]} />
                             : 
-                            <PlayOutlineIcon size={25} color={moduleData.colorHex} />
+                            <PlayOutlineIcon size={25} color={moduleData.colorHex[1]} />
                           }
                         </div>
                         :
@@ -155,7 +157,9 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
   )
 }
 
-function SettingsPanel({visible, moduleData, setCurrentId, sessionStatus, setSessionStatus}) {
+function SettingsPanel({visible, moduleData, setCurrentId, 
+                        settings, setSettings, 
+                        sessionStatus, setSessionStatus}) {
   const [selectedModuleId, setSelectedModuleId] = useState(0);
   const [selectedDayId, setSelectedDayId] = useState("00");
 
@@ -220,15 +224,28 @@ function SettingsPanel({visible, moduleData, setCurrentId, sessionStatus, setSes
     
   }
 
+  function setTextSize(newSize) {
+    setSettings({...settings, textSize: newSize});
+    localStorage.setItem("textSize", newSize);
+  }
+
+  function setMusic(newState) {
+    setSettings({...settings, music: newState});
+    localStorage.setItem("music", newState);
+  }
+
   return (
     <SlidePanel visible={visible} className="bg-teal-3">
-      <div className="p-5">
-        <h2>Settings</h2>
-        <div className="mt-2">
-          <p className="font-bold">Set Progress</p>
+      <div>
+        <div className="px-5 py-4">
+          <h2>Settings</h2>
+        </div>
+        <div className="p-5 pt-4 border-t-3 border-white/50">
+          <h4 className="font-bold">Set Progress</h4>
+          <span className="text-sm mt-1">Mark all sessions prior to the selected session as complete.</span>
           <form onSubmit={setProgress} className="flex flex-wrap items-end">
             <div className="mr-4">
-              <label htmlFor="module-select" className="text-sm">Module</label>
+              <label htmlFor="module-select" className="text-sm uppercase font-bold">Module</label>
               <br/>
               <select id="module-select" name="module-select" 
                       className="py-2 px-3 border-white/50 border-3 rounded-lg duration-200 cursor-pointer hover:border-white/75 active:opacity-80"
@@ -240,10 +257,10 @@ function SettingsPanel({visible, moduleData, setCurrentId, sessionStatus, setSes
             </div>
 
             <div className="mr-4">
-              <label htmlFor="day-select" className="text-sm">Session</label>
+              <label htmlFor="day-select" className="text-sm uppercase font-bold">Session</label>
               <br />
               <select id="day-select" name="day-select" 
-                      className="py-2 px-3 border-white/50 border-3 rounded-lg duration-200 cursor-pointer hover:border-white/75 active:opacity-80"
+                      className="w-full py-2 px-3 border-white/50 border-3 rounded-lg duration-200 cursor-pointer hover:border-white/75 active:opacity-80"
                       value={selectedDayId} onChange={e => { setSelectedDayId(e.target.value); }}
                       >
                 { moduleData[selectedModuleId].days.map((day, idx) => {
@@ -255,9 +272,40 @@ function SettingsPanel({visible, moduleData, setCurrentId, sessionStatus, setSes
               </select>
             </div>
 
-            <input type="submit" value="Set selected to active session" className="mt-2 py-2 px-3 bg-teal-45 rounded-lg duration-200 cursor-pointer hover:bg-teal-5 active:bg-teal-4"  />
-            <span className="text-sm mt-1">This will mark all sessions prior to the selected session as complete.</span>
+            <input type="submit" value="Set selected to active session" className="mt-2 py-2 px-3 w-full bg-teal-45 rounded-lg duration-200 cursor-pointer hover:bg-teal-5 active:bg-teal-4" />
           </form>
+        </div>
+        <div className="p-5 pt-4 border-t-3 border-white/50">
+          <div>
+            <h4 className="font-bold inline">Text Size</h4>
+            <button type="button" className="text-sm mx-2 py-1 px-3 bg-teal-45 rounded-lg duration-200 cursor-pointer hover:bg-teal-5 active:bg-teal-4"
+                    onClick={(e) => { setTextSize(18) }}>Reset</button>
+          </div>
+          <div className="flex items-center">
+            {/* Default is 18. Min is 12. Max is 24? */}
+            <span className="text-[16px]">Aa</span>
+            <Slider aria-label="Text size slider" color="white" className="mx-4"
+                    min={16} max={32} step={1}
+                    value={settings.textSize} onChange={(e) => { setTextSize(e.target.value) }} />
+            <span className="text-[32px]">Aa</span>
+          </div>
+        </div>
+        <div className="p-5 pt-4 border-t-3 border-white/50">
+          <h4 className="font-bold">Audio Options</h4>
+          <div className="mt-1 grid grid-cols-2 bg-teal-3 rounded-lg">
+            <button type="radio" className={`py-2 rounded-s-lg duration-200 border-5 border-e-0 border-teal-45
+                                             ${settings.music ? "bg-teal-45" : "cursor-pointer hover:bg-teal-4 "}`}
+                    aria-checked={settings.music}
+                    onClick={() => {setMusic(true)}}>
+              Music On
+            </button>
+            <button type="radio" className={`py-2 rounded-e-lg duration-200 border-5 border-s-0 border-teal-45
+                                             ${!settings.music ? "bg-teal-45" : "cursor-pointer hover:bg-teal-4"}`}
+                    aria-checked={!settings.music}
+                    onClick={() => {setMusic(false)}}>
+              Music Off
+            </button>
+          </div>
         </div>
       </div>
     </SlidePanel>
@@ -297,7 +345,7 @@ function SlidePanel({visible, children, className}) {
   )
 }
 
-function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
+function AudioPanel({audioInfo, currentId, textSize, sessionStatus, setSessionStatus}) {
   const [onCurrentTime, setOnCurrentTime] = useState(true);
 
   function handleOnEnd() {
@@ -335,7 +383,7 @@ function AudioPanel({audioInfo, currentId, sessionStatus, setSessionStatus}) {
         </div>
 
         <div className="relative max-w-130 p-7 pb-24 border-t-4 border-white/50 overflow-y-auto scrollbar-none z-1">
-            <p>
+            <p style={{fontSize: textSize + "px"}}>
               <span className="read">Welcome to Pocket Pneuma!
               <br /><br/>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span> Morbi eu neque sed turpis lacinia lacinia. Curabitur vitae tellus sagittis, iaculis eros a, volutpat augue. In ac blandit ex. Nulla facilisi. Pellentesque pharetra tellus in ex viverra interdum. In lobortis justo ut laoreet lacinia. Mauris congue porttitor risus at pulvinar. Integer at lorem suscipit, efficitur lectus ut, posuere lorem.
@@ -433,74 +481,8 @@ export default function Listen() {
     { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
     { status: 0, days: [[false, false], [false, false], [false, false], [false, false], [false, false], [false, false]] },
   ]);
-
-  const moduleData = [
-    {
-      name: "Module 1",
-      color: "gold",
-      colorHex: "#B97237",
-      days: [
-        { name: "Session 1", time: 0, morning: "city-quiet.mp3", evening: "city-combat.mp3"},
-        { name: "Session 2", time: 1, morning: "", evening: "" },
-        { name: "Session 3", time: 0, morning: "", evening: "" },
-        { name: "Session 4", time: 1, morning: "", evening: "" },
-        { name: "Session 5", time: 1, morning: "", evening: "" },
-        { name: "Session 6", time: 1, morning: "", evening: "" },
-      ]
-    },
-    {
-      name: "Module 2",
-      color: "green",
-      colorHex: "#009466",
-      days: [
-        { name: "Session 1", time: 0, morning: "", evening: "" },
-        { name: "Session 2", time: 1, morning: "", evening: "" },
-        { name: "Session 3", time: 0, morning: "", evening: "" },
-        { name: "Session 4", time: 1, morning: "", evening: "" },
-        { name: "Session 5", time: 1, morning: "", evening: "" },
-        { name: "Session 6", time: 1, morning: "", evening: "" },
-      ]
-    },
-    {
-      name: "Module 3",
-      color: "silver",
-      colorHex: "#867F98",
-      days: [
-        { name: "Session 1", time: 0, morning: "", evening: "" },
-        { name: "Session 2", time: 1, morning: "", evening: "" },
-        { name: "Session 3", time: 0, morning: "", evening: "" },
-        { name: "Session 4", time: 1, morning: "", evening: "" },
-        { name: "Session 5", time: 1, morning: "", evening: "" },
-        { name: "Session 6", time: 1, morning: "", evening: "" },
-      ]
-    },
-    {
-      name: "Module 4",
-      color: "blue",
-      colorHex: "#2D56AD",
-      days: [
-        { name: "Session 1", time: 0, morning: "", evening: "" },
-        { name: "Session 2", time: 1, morning: "", evening: "" },
-        { name: "Session 3", time: 0, morning: "", evening: "" },
-        { name: "Session 4", time: 1, morning: "", evening: "" },
-        { name: "Session 5", time: 1, morning: "", evening: "" },
-        { name: "Session 6", time: 1, morning: "", evening: "" },
-      ]
-    },
-    {
-      name: "Module 5",
-      color: "pink",
-      colorHex: "#BC525E",
-      days: [
-        { name: "Session 1", time: 0, morning: "", evening: "" },
-        { name: "Session 2", time: 1, morning: "", evening: "" },
-        { name: "Session 3", time: 0, morning: "", evening: "" },
-        { name: "Session 4", time: 1, morning: "", evening: "" },
-        { name: "Session 5", time: 1, morning: "", evening: "" },
-        { name: "Session 6", time: 1, morning: "", evening: "" },
-      ]
-    }
-  ];
+  const [settings, setSettings] = useState({textSize: 18, music: true})
+  const [textSize, setTextSize] = useState(18);
 
   useEffect(() => {
     const localSessionStatus = loadFromLocal();
@@ -509,6 +491,17 @@ export default function Listen() {
 
       setCurrentId(findLatestSession(localSessionStatus))
     }
+
+    const updatedSettings = {textSize: 18, music: true};
+    const localTextSize = localStorage.getItem("textSize");
+    if (localTextSize) {
+      updatedSettings.textSize = Number(localTextSize);
+    }
+    const localMusic = localStorage.getItem("music");
+    if (localMusic == "false") {
+      updatedSettings.music = false;
+    }
+    setSettings(updatedSettings);
     
   }, [])
 
@@ -537,6 +530,7 @@ export default function Listen() {
   const toggleListView = () => {
     setListView(!listView);
   }
+
 
   const iconClass = "icon-button block p-2 m-2 rounded-lg bg-teal-3 hover:bg-teal-4 active:bg-teal-5 duration-200 cursor-pointer";
 
@@ -627,7 +621,9 @@ export default function Listen() {
                     <ModuleList visible={moduleId == 2} moduleData={moduleData[2]} sessionStatus={sessionStatus[2]} moduleId={2} currentId={currentId} setCurrentId={setCurrentId} />
                     <ModuleList visible={moduleId == 3} moduleData={moduleData[3]} sessionStatus={sessionStatus[3]} moduleId={3} currentId={currentId} setCurrentId={setCurrentId} />
                     <ModuleList visible={moduleId == 4} moduleData={moduleData[4]} sessionStatus={sessionStatus[4]} moduleId={4} currentId={currentId} setCurrentId={setCurrentId} />
-                    <SettingsPanel visible={moduleId == null} moduleData={moduleData} setCurrentId={setCurrentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
+                    <SettingsPanel visible={moduleId == null} moduleData={moduleData} setCurrentId={setCurrentId} 
+                                   sessionStatus={sessionStatus} setSessionStatus={setSessionStatus}
+                                   settings={settings} setSettings={setSettings}/>
                   </div>
                 </div>
               </div>
@@ -673,7 +669,8 @@ export default function Listen() {
             </div>
           </div>
 
-          <AudioPanel audioInfo={audioInfo} currentId={currentId} sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
+          <AudioPanel audioInfo={audioInfo} currentId={currentId} textSize={settings.textSize}
+                      sessionStatus={sessionStatus} setSessionStatus={setSessionStatus} />
 
         </div>
 
