@@ -68,9 +68,11 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
   return (
     <SlidePanel visible={visible} className={`module-container bg-${moduleData.color}-3`}>
       <div className="h-full relative grid grid-min-t min-h-0">
-
-        <div className={`bg-${moduleData.color}-3 rounded-t-lg w-full min-h-20 duration-200`}>
-          <div className={`bg-${moduleData.color}-2 rounded-lg w-full h-full px-5 flex items-center`}>
+        
+        <div className={`bg-${moduleData.color}-3 rounded-t-lg w-full duration-200
+                         min-h-0 sm:min-h-20`}>
+          <div className={`bg-${moduleData.color}-2 rounded-lg w-full h-full px-5 flex items-center
+                           hidden sm:block`}>
 
             <button className="py-2 flex items-center text-left duration-200 cursor-pointer hover:opacity-70" 
                     aria-label={allExpanded ? "Collapse all in Module 1" : "Expand all in Module 1"}
@@ -236,11 +238,11 @@ function SettingsPanel({visible, moduleData, setCurrentId,
 
   return (
     <SlidePanel visible={visible} className="bg-teal-3">
-      <div>
-        <div className="px-5 py-4">
+      <div className="h-full overflow-y-auto">
+        <div className="hidden sm:block px-5 py-4">
           <h2>Settings</h2>
         </div>
-        <div className="p-5 pt-4 border-t-3 border-white/50">
+        <div className="p-5 pt-4 sm:border-t-3 border-white/50">
           <h4 className="font-bold">Set Progress</h4>
           <span className="text-sm mt-1">Mark all sessions prior to the selected session as complete.</span>
           <form onSubmit={setProgress} className="flex flex-wrap items-end">
@@ -265,8 +267,8 @@ function SettingsPanel({visible, moduleData, setCurrentId,
                       >
                 { moduleData[selectedModuleId].days.map((day, idx) => {
                   return <>
-                    <option key={"day-" + idx + "-0"} value={idx + "0"}>{day.name}, Morning</option>
-                    <option key={"day-" + idx + "-1"} value={idx + "1"}>{day.name}, Evening</option>
+                    <option value={idx + "0"}>{day.name}, Morning</option>
+                    <option value={idx + "1"}>{day.name}, Evening</option>
                   </>
                 })}
               </select>
@@ -367,14 +369,14 @@ function AudioPanel({audioInfo, currentId, textSize, sessionStatus, setSessionSt
     <div className="max-h-full min-h-0 relative grid grid-min-b place-items-center">
       <div className="relative w-full min-h-0 h-full max-w-150 grid grid-min-t justify-items-center">
       
-        <div className="w-full text-center p-3 z-0">
-          <div className="relative w-90 mx-auto z-0">
-            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
-            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
-            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
-            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
-            <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
-          </div>
+        <div className="w-full text-center p-3 z-0 flex flex-col items-center">
+            <div className="absolute w-90 mx-auto z-0">
+              <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
+              <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
+              <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
+              <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
+              <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
+            </div>
           <div className="relative pt-12 z-1">
             <p className="font-bold">{audioInfo.module}</p>
             <h2 className="pb-1">{audioInfo.day}</h2>
@@ -382,7 +384,7 @@ function AudioPanel({audioInfo, currentId, textSize, sessionStatus, setSessionSt
           </div>
         </div>
 
-        <div className="relative max-w-130 p-7 pb-24 border-t-4 border-white/50 overflow-y-auto scrollbar-none z-1">
+        <div className="relative max-w-130 px-2 sm:px-7 pt-7 pb-24 border-t-4 border-white/50 overflow-y-auto scrollbar-none z-1">
             <p style={{fontSize: textSize + "px"}}>
               <span className="read">Welcome to Pocket Pneuma!
               <br /><br/>
@@ -550,11 +552,11 @@ export default function Listen() {
       
 
 
-      <div className="grid lg:grid-cols-[min-content_minmax(0,1fr)] min-h-0 w-full p-5 pt-27 h-full">
+      <div className="grid lg:grid-cols-[min-content_minmax(0,1fr)] min-h-0 w-full p-2 sm:p-5 pt-20 sm:pt-27 h-full duration-200">
         <button type="button" 
                 className={`fixed block p-4 rounded-lg cursor-pointer duration-400 ease-in-out size-17 z-15
                             ${listView ? "opacity-0" : "opacity-100"} 
-                            ${(!listView && (currentId.time == 1)) ? "bg-teal-4 hover:bg-teal-3 active:bg-teal-4" : "bg-teal-5 hover:bg-teal-45 active:bg-teal-5" }`}
+                            ${(!listView && (currentId.time == 1)) ? "bg-teal-4 hover:bg-teal-3 active:bg-teal-3" : "bg-teal-5 hover:bg-teal-45 active:bg-teal-45" }`}
                 style={{transition: "all 0.4s, opacity 0.4s ease 0.9s"}}
                 aria-label="Open modules"
                 disabled={listView}
@@ -570,20 +572,72 @@ export default function Listen() {
             <div className={`size-full bg-teal-4 duration-800 z-0 absolute ${(!listView && (currentId.time == 1)) ? "opacity-100" : "opacity-0"}`}></div>
             
             {/* Actual view content */}
-            <div className="p-7 pt-5 grid grid-min-t gap-x-5 gap-y-1
+            <div className="p-0 sm:p-7 pt-2 sm:pt-3 sm:pt-5 grid grid-min-t gap-x-5 gap-y-1
                             min-w-0 min-h-0 max-w-full h-full
                             relative z-1">
+              
+              {/* Top bar */}
+              <div className="col-span-2 px-3 sm:px-0 duration-200">
 
-              <div className="flex items-center col-span-2">
-                <h1 className="mr-auto">Listen</h1>
-                <button type="button" className="block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/50"
-                        aria-label="Close modules"
-                        onClick={toggleListView}>
-                  <ChevronIcon size={44} className="pr-1" />
-                </button>
+                <div className="hidden sm:flex items-center">
+                  <h1 className="">Listen</h1>
+
+                  <button type="button" className="ml-auto block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/50"
+                          aria-label="Close modules"
+                          onClick={toggleListView}>
+                    <ChevronIcon size={44} className="pr-1" />
+                  </button>
+                </div>
+
+                <div className="block sm:hidden">
+                  <div className="flex items-center">
+                    <h2 className="">{moduleData[moduleId]?.name || "Settings"}</h2>
+
+                    <button type="button" className="ml-auto block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/50"
+                            aria-label="Close modules"
+                            onClick={toggleListView}>
+                    <ChevronIcon size={44} className="pr-1" />
+                  </button>
+                </div>
+
+                  <div className="flex items-center">
+                    <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
+                          aria-label="Module 1"
+                          onClick={() => changeModule(0)}>
+                      <Module1Icon size={54} color={moduleId == 0 ? "#FFC03A" : "#FFFFFF"} className="p-1"/>
+                    </button>
+                    <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
+                            aria-label="Module 2"
+                            onClick={() => changeModule(1)}>
+                      <Module2Icon size={54} color={moduleId == 1 ? "#00E78A" : "#FFFFFF"} className="p-1"/>
+                    </button>
+                    <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
+                            aria-label="Module 3"
+                            onClick={() => changeModule(2)}>
+                      <Module3Icon size={54} color={moduleId == 2 ? "#E6D3F3" : "#FFFFFF"} className="p-1"/>
+                    </button>
+                    <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
+                            aria-label="Module 4"
+                            onClick={() => changeModule(3)}>
+                      <Module4Icon size={54} color={moduleId == 3 ? "#4683E5" : "#FFFFFF"} className="p-1"/>
+                    </button>
+                    <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
+                            aria-label="Module 5"
+                            onClick={() => changeModule(4)}>
+                      <Module5Icon size={54} color={moduleId == 4 ? "#FF7988" : "#FFFFFF"} className="p-1"/>
+                    </button>
+
+                    <button type="button" className={`ml-auto block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
+                          aria-label="Settings"
+                          onClick={() => changeModule(null)}>
+                    <SettingsIcon size={54} color={moduleId == null ? "#29D6DE" : "#FFFFFF"} className="p-[.40rem]" />
+                  </button>
+                  </div>
+                </div>
               </div>
 
-              <div className="bg-teal-3 rounded-lg flex flex-col">
+              {/* Side Bar */}
+              <div className="bg-teal-3 rounded-lg hidden sm:flex flex-col">
                 <button type="button" className={`${iconClass} ${moduleId == 0 && "bg-teal-4"}`}
                         aria-label="Module 1"
                         onClick={() => changeModule(0)}>
@@ -613,12 +667,12 @@ export default function Listen() {
                 <button type="button" className={`mt-auto ${iconClass} ${moduleId == null && "bg-teal-4"}`}
                         aria-label="Settings"
                         onClick={() => changeModule(null)}>
-                  <SettingsIcon size={54} color={"#FFFFFF"} className="p-2"/>
+                  <SettingsIcon size={54} color={moduleId == null ? "#29D6DE" : "#FFFFFF"} className="p-2"/>
                 </button>
               </div>
 
-
-              <div id="module-container-container" className="relative">
+              {/* Content */}
+              <div id="module-container-container" className="relative mx-2 mb-2 sm:m-0 col-span-2 sm:col-span-1">
                 <ModuleList visible={moduleId == 0} moduleData={moduleData[0]} sessionStatus={sessionStatus[0]} moduleId={0} currentId={currentId} setCurrentId={setCurrentId} />
                 <ModuleList visible={moduleId == 1} moduleData={moduleData[1]} sessionStatus={sessionStatus[1]} moduleId={1} currentId={currentId} setCurrentId={setCurrentId} />
                 <ModuleList visible={moduleId == 2} moduleData={moduleData[2]} sessionStatus={sessionStatus[2]} moduleId={2} currentId={currentId} setCurrentId={setCurrentId} />
@@ -644,7 +698,7 @@ export default function Listen() {
             <div className={`stars-bg size-full absolute duration-800 ease-in-out grid grid-cols-[auto_550px_auto]
                           ${currentId.time == 1 ? "rotate-0 -top-8 left-0 opacity-100" : "-rotate-5 -top-25 left-25 opacity-0"}`}>
 
-              <img className={`absolute top-20 right-20 duration-800 ease-in-out z-1 ${!listView && "right-40"}`} src="/assets/bg/moon.svg" alt="" />
+              <img className={`absolute duration-800 top-10 sm:top-20 ease-in-out z-1 ${listView ? "right-0 sm:right-20 lg:right-15" : "right-0 sm:right-20 lg:right-40"}`} src="/assets/bg/moon.svg" alt="" />
 
               <div className="relative z-0">
                 <img src="/assets/bg/stars-left.svg" className="w-129 max-w-129 absolute right-0" alt="" />
@@ -658,11 +712,11 @@ export default function Listen() {
             </div>
 
             <div className="size-full fixed top-0 left-0">            
-              <div className={`size-full fixed duration-600 ${currentId.time == 0 ? listView ? "top-0" : "-top-10" : "top-50"}`}>
+              <div className={`size-full fixed duration-600 ${currentId.time == 0 ? listView ? "top-0" : "top-0 sm:-top-10" : "top-50"}`}>
                 <img className="absolute bottom-10 -right-45 xl:-right-25 duration-600" src="/assets/bg/sun.svg" alt="" />
               </div>
               
-              <div className={`w-full fixed right-0 duration-600 ${listView ? "-bottom-10" : "bottom-0"}`}>
+              <div className={`w-full fixed right-0 duration-600 ${listView ? "bottom-0 lg:-bottom-10" : "bottom-0"}`}>
                 <svg width="1728" height="282" viewBox="0 0 1728 282" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M6.6145e-05 103.291C197.5 103.291 1039.5 0 1728 0C1728 106.57 1728 282 1728 282H6.6145e-05C6.6145e-05 282 -8.26812e-05 211.5 6.6145e-05 103.291Z" fill="#042F38"/>
                 </svg>
