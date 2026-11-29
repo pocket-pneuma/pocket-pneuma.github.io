@@ -72,7 +72,7 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
         <div className={`bg-${moduleData.color}-3 rounded-t-lg w-full duration-200
                          min-h-0 sm:min-h-20`}>
           <div className={`bg-${moduleData.color}-2 rounded-lg w-full h-full px-5 flex items-center
-                           hidden sm:block`}>
+                           hidden sm:flex`}>
 
             <button className="py-2 flex items-center text-left duration-200 cursor-pointer hover:opacity-70" 
                     aria-label={allExpanded ? "Collapse all in Module 1" : "Expand all in Module 1"}
