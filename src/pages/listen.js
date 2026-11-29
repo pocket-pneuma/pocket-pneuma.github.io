@@ -67,12 +67,12 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
 
   return (
     <SlidePanel visible={visible} className={`module-container bg-${moduleData.color}-3`}>
-      <div className="h-full relative grid grid-rows-[min-content_auto]">
+      <div className="h-full relative grid grid-min-t min-h-0">
 
-        <div className={`bg-${moduleData.color}-3 rounded-t-lg w-full h-20 duration-200`}>
+        <div className={`bg-${moduleData.color}-3 rounded-t-lg w-full min-h-20 duration-200`}>
           <div className={`bg-${moduleData.color}-2 rounded-lg w-full h-full px-5 flex items-center`}>
 
-            <button className="flex items-center duration-200 cursor-pointer hover:opacity-70" 
+            <button className="py-2 flex items-center text-left duration-200 cursor-pointer hover:opacity-70" 
                     aria-label={allExpanded ? "Collapse all in Module 1" : "Expand all in Module 1"}
                     onClick={toggleExpandAll}>
               <h2>{moduleData.name}</h2>
@@ -81,7 +81,7 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
                 <ChevronIcon size={32} direction={allExpanded ? "up" : "down"} className="duration-200 -mt-1" />
               </div>
             </button>
-            <Complete status={sessionStatus.status} className="ml-auto" />
+            <Complete status={sessionStatus.status} className="ml-auto shrink-0" />
           </div>
         </div>
 
@@ -550,7 +550,7 @@ export default function Listen() {
       
 
 
-      <div className="grid lg:grid-cols-[min-content_auto] min-h-0 w-full p-5 pt-27 h-full">
+      <div className="grid lg:grid-cols-[min-content_minmax(0,1fr)] min-h-0 w-full p-5 pt-27 h-full">
         <button type="button" 
                 className={`fixed block p-4 rounded-lg cursor-pointer duration-400 ease-in-out size-17 z-15
                             ${listView ? "opacity-0" : "opacity-100"} 
@@ -564,12 +564,17 @@ export default function Listen() {
 
         <Collapse id="module-container-container-container" in={listView} orientation="horizontal" 
                   className={`absolute lg:relative lg:h-full z-20 ${listView && "mr-5"}`} timeout={800}>
-          <div className={`module-view rounded-lg relative h-full overflow-hidden min-w-120`}>
+          <div className={`module-view rounded-lg relative h-full overflow-hidden min-w-0 min-h-0`}>
+
+            {/* background gradient changes */}
             <div className={`size-full bg-teal-4 duration-800 z-0 absolute ${(!listView && (currentId.time == 1)) ? "opacity-100" : "opacity-0"}`}></div>
+            
+            {/* Actual view content */}
+            <div className="p-7 pt-5 grid grid-min-t gap-x-5 gap-y-1
+                            min-w-0 min-h-0 max-w-full h-full
+                            relative z-1">
 
-            <div className="p-7 pt-5 grid grid-rows-[min-content_auto] max-w-full h-full relative z-1">
-
-              <div className="flex items-center">
+              <div className="flex items-center col-span-2">
                 <h1 className="mr-auto">Listen</h1>
                 <button type="button" className="block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/50"
                         aria-label="Close modules"
@@ -578,54 +583,50 @@ export default function Listen() {
                 </button>
               </div>
 
-              <div className="relative">
-                <div className="grid grid-cols-[min-content_auto] gap-5 h-full">
+              <div className="bg-teal-3 rounded-lg flex flex-col">
+                <button type="button" className={`${iconClass} ${moduleId == 0 && "bg-teal-4"}`}
+                        aria-label="Module 1"
+                        onClick={() => changeModule(0)}>
+                  <Module1Icon size={54} color={moduleId == 0 ? "#FFC03A" : "#FFFFFF"}/>
+                </button>
+                <button type="button" className={`${iconClass} ${moduleId == 1 && "bg-teal-4"}`}
+                        aria-label="Module 2"
+                        onClick={() => changeModule(1)}>
+                  <Module2Icon size={54} color={moduleId == 1 ? "#00E78A" : "#FFFFFF"}/>
+                </button>
+                <button type="button" className={`${iconClass} ${moduleId == 2 && "bg-teal-4"}`}
+                        aria-label="Module 3"
+                        onClick={() => changeModule(2)}>
+                  <Module3Icon size={54} color={moduleId == 2 ? "#E6D3F3" : "#FFFFFF"}/>
+                </button>
+                <button type="button" className={`${iconClass} ${moduleId == 3 && "bg-teal-4"}`}
+                        aria-label="Module 4"
+                        onClick={() => changeModule(3)}>
+                  <Module4Icon size={54} color={moduleId == 3 ? "#4683E5" : "#FFFFFF"}/>
+                </button>
+                <button type="button" className={`${iconClass} ${moduleId == 4 && "bg-teal-4"}`}
+                        aria-label="Module 5"
+                        onClick={() => changeModule(4)}>
+                  <Module5Icon size={54} color={moduleId == 4 ? "#FF7988" : "#FFFFFF"}/>
+                </button>
 
-                  <div className="bg-teal-3 rounded-lg flex flex-col w-20">
-                    <button type="button" className={`${iconClass} ${moduleId == 0 && "bg-teal-4"}`}
-                            aria-label="Module 1"
-                            onClick={() => changeModule(0)}>
-                      <Module1Icon size={54} color={moduleId == 0 ? "#FFC03A" : "#FFFFFF"}/>
-                    </button>
-                    <button type="button" className={`${iconClass} ${moduleId == 1 && "bg-teal-4"}`}
-                            aria-label="Module 2"
-                            onClick={() => changeModule(1)}>
-                      <Module2Icon size={54} color={moduleId == 1 ? "#00E78A" : "#FFFFFF"}/>
-                    </button>
-                    <button type="button" className={`${iconClass} ${moduleId == 2 && "bg-teal-4"}`}
-                            aria-label="Module 3"
-                            onClick={() => changeModule(2)}>
-                      <Module3Icon size={54} color={moduleId == 2 ? "#E6D3F3" : "#FFFFFF"}/>
-                    </button>
-                    <button type="button" className={`${iconClass} ${moduleId == 3 && "bg-teal-4"}`}
-                            aria-label="Module 4"
-                            onClick={() => changeModule(3)}>
-                      <Module4Icon size={54} color={moduleId == 3 ? "#4683E5" : "#FFFFFF"}/>
-                    </button>
-                    <button type="button" className={`${iconClass} ${moduleId == 4 && "bg-teal-4"}`}
-                            aria-label="Module 5"
-                            onClick={() => changeModule(4)}>
-                      <Module5Icon size={54} color={moduleId == 4 ? "#FF7988" : "#FFFFFF"}/>
-                    </button>
+                <button type="button" className={`mt-auto ${iconClass} ${moduleId == null && "bg-teal-4"}`}
+                        aria-label="Settings"
+                        onClick={() => changeModule(null)}>
+                  <SettingsIcon size={54} color={"#FFFFFF"} className="p-2"/>
+                </button>
+              </div>
 
-                    <button type="button" className={`mt-auto ${iconClass} ${moduleId == null && "bg-teal-4"}`}
-                            aria-label="Settings"
-                            onClick={() => changeModule(null)}>
-                      <SettingsIcon size={54} color={"#FFFFFF"} className="p-2"/>
-                    </button>
-                  </div>
 
-                  <div id="module-container-container" className="relative lg:w-[32vw]">
-                    <ModuleList visible={moduleId == 0} moduleData={moduleData[0]} sessionStatus={sessionStatus[0]} moduleId={0} currentId={currentId} setCurrentId={setCurrentId} />
-                    <ModuleList visible={moduleId == 1} moduleData={moduleData[1]} sessionStatus={sessionStatus[1]} moduleId={1} currentId={currentId} setCurrentId={setCurrentId} />
-                    <ModuleList visible={moduleId == 2} moduleData={moduleData[2]} sessionStatus={sessionStatus[2]} moduleId={2} currentId={currentId} setCurrentId={setCurrentId} />
-                    <ModuleList visible={moduleId == 3} moduleData={moduleData[3]} sessionStatus={sessionStatus[3]} moduleId={3} currentId={currentId} setCurrentId={setCurrentId} />
-                    <ModuleList visible={moduleId == 4} moduleData={moduleData[4]} sessionStatus={sessionStatus[4]} moduleId={4} currentId={currentId} setCurrentId={setCurrentId} />
-                    <SettingsPanel visible={moduleId == null} moduleData={moduleData} setCurrentId={setCurrentId} 
-                                   sessionStatus={sessionStatus} setSessionStatus={setSessionStatus}
-                                   settings={settings} setSettings={setSettings}/>
-                  </div>
-                </div>
+              <div id="module-container-container" className="relative">
+                <ModuleList visible={moduleId == 0} moduleData={moduleData[0]} sessionStatus={sessionStatus[0]} moduleId={0} currentId={currentId} setCurrentId={setCurrentId} />
+                <ModuleList visible={moduleId == 1} moduleData={moduleData[1]} sessionStatus={sessionStatus[1]} moduleId={1} currentId={currentId} setCurrentId={setCurrentId} />
+                <ModuleList visible={moduleId == 2} moduleData={moduleData[2]} sessionStatus={sessionStatus[2]} moduleId={2} currentId={currentId} setCurrentId={setCurrentId} />
+                <ModuleList visible={moduleId == 3} moduleData={moduleData[3]} sessionStatus={sessionStatus[3]} moduleId={3} currentId={currentId} setCurrentId={setCurrentId} />
+                <ModuleList visible={moduleId == 4} moduleData={moduleData[4]} sessionStatus={sessionStatus[4]} moduleId={4} currentId={currentId} setCurrentId={setCurrentId} />
+                <SettingsPanel visible={moduleId == null} moduleData={moduleData} setCurrentId={setCurrentId} 
+                                sessionStatus={sessionStatus} setSessionStatus={setSessionStatus}
+                                settings={settings} setSettings={setSettings}/>
               </div>
 
             </div>

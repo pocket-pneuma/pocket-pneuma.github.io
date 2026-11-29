@@ -239,13 +239,9 @@ nav > a.active {
   }
 }
 
-.grid-min-b {
-  grid-template-rows: minmax(0, 1fr) min-content;
-}
-
-.grid-min-t {
-  grid-template-rows: min-content minmax(0, 1fr);
-}
+.grid-min-b { grid-template-rows: minmax(0, 1fr) min-content; }
+.grid-min-t { grid-template-rows: min-content minmax(0, 1fr); }
+.grid-min-s { grid-template-columns: min-content minmax(0, 1fr); }
 
 .deep-trans-gradient {
   background: linear-gradient(to bottom, #FFFFFF00, var(--color-teal-5));
