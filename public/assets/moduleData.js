@@ -4,9 +4,9 @@ export const moduleData = [
     color: "gold",
     colorHex: ["#FFE7B4", "#FFC03A", "#B97237", "#AD6537", "#A25837"],
     days: [
-      { name: "Session 1", time: 0, morning: "", evening: "" },
-      { name: "Session 2", time: 1, morning: "", evening: "" },
-      { name: "Session 3", time: 0, morning: "", evening: "" },
+      { name: "Welcome to Pocket Pneuma", time: 0, morning: "", evening: "" },
+      { name: "The Flower Garden", time: 1, morning: "", evening: "" },
+      { name: "Dialectics", time: 0, morning: "", evening: "" },
       { name: "Session 4", time: 1, morning: "", evening: "" },
       { name: "Session 5", time: 1, morning: "", evening: "" },
       { name: "Session 6", time: 1, morning: "", evening: "" },

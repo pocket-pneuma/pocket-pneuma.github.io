@@ -9,6 +9,7 @@ import { Module1Icon,  Module2Icon,  Module3Icon, Module4Icon, Module5Icon,
          PlayOIcon, PauseOIcon, Skip10BackwardOIcon, Skip10ForwardOIcon, VolumeUpOIcon, VolumeXOIcon } from "@/components/icons";
 import { moduleData } from "../../public/assets/moduleData";
 
+const smallViewSize = 40 * 18;
 
 function loadFromLocal() {
   const rawSessionInfo = localStorage.getItem("sessionStatus");
@@ -21,7 +22,6 @@ function loadFromLocal() {
 function writeToLocal(sessionStatus) {
   localStorage.setItem("sessionStatus", JSON.stringify(sessionStatus))
 }
-
 
 function Complete({status = 0, className}) {
   return <div className={`${className} rounded-full size-4 border-3 border-gold-0
@@ -96,7 +96,7 @@ function ModuleList({visible, moduleData, sessionStatus, moduleId, currentId, se
               return (<div key={idx} className={`day w-full p-5 pt-3 border-b-3 last:border-b-0 border-white/25 ${!expanded[idx] && "pb-3"}`}>
 
                 <div className="flex items-center">
-                  <button className={`flex items-center duration-200 ${!currentDay && "cursor-pointer hover:opacity-70"}`} 
+                  <button className={`flex items-center text-left duration-200 ${!currentDay && "cursor-pointer hover:opacity-70"}`} 
                           aria-label={expanded[idx] ? `Collapse ${day.name} sessions` : `Expand ${day.name} sessions`}
                           disabled={currentDay}
                           onClick={() => { toggleExpand(idx) }}>
@@ -243,8 +243,8 @@ function SettingsPanel({visible, moduleData, setCurrentId,
           <h2>Settings</h2>
         </div>
         <div className="p-5 pt-4 sm:border-t-3 border-white/50">
-          <h4 className="font-bold">Set Progress</h4>
-          <span className="text-sm mt-1">Mark all sessions prior to the selected session as complete.</span>
+          <h4 className="font-bold mb-1">Set Progress</h4>
+          <p className="!text-sm/4 mb-1">Mark all sessions prior to the selected session as complete.</p>
           <form onSubmit={setProgress} className="flex flex-wrap items-end">
             <div className="mr-4">
               <label htmlFor="module-select" className="text-sm uppercase font-bold">Module</label>
@@ -274,7 +274,7 @@ function SettingsPanel({visible, moduleData, setCurrentId,
               </select>
             </div>
 
-            <input type="submit" value="Set selected to active session" className="mt-2 py-2 px-3 w-full bg-teal-45 rounded-lg duration-200 cursor-pointer hover:bg-teal-5 active:bg-teal-4" />
+            <input type="submit" value="Set as active session" className="mt-2 py-2 px-3 w-full bg-teal-45 rounded-lg duration-200 cursor-pointer hover:bg-teal-5 active:bg-teal-4" />
           </form>
         </div>
         <div className="p-5 pt-4 border-t-3 border-white/50">
@@ -349,6 +349,7 @@ function SlidePanel({visible, children, className}) {
 
 function AudioPanel({audioInfo, currentId, textSize, sessionStatus, setSessionStatus}) {
   const [onCurrentTime, setOnCurrentTime] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
 
   function handleOnEnd() {
     updateSessionStatus(currentId, true, sessionStatus, setSessionStatus);
@@ -356,6 +357,18 @@ function AudioPanel({audioInfo, currentId, textSize, sessionStatus, setSessionSt
 
   function jumpToCurrent() {
 
+  }
+
+  function handleScroll(e) {
+    const scrollTop = e.target.scrollTop;
+    if (window.innerWidth < smallViewSize) {
+      if (scrollTop == 0) {
+        setScrolled(false);
+      } else {
+        setScrolled(true);
+      }
+    }
+    
   }
 
   const completed = sessionStatus[currentId.module].days[currentId.day][currentId.time];
@@ -369,22 +382,26 @@ function AudioPanel({audioInfo, currentId, textSize, sessionStatus, setSessionSt
     <div className="max-h-full min-h-0 relative grid grid-min-b place-items-center">
       <div className="relative w-full min-h-0 h-full max-w-150 grid grid-min-t justify-items-center">
       
-        <div className="w-full text-center p-3 z-0 flex flex-col items-center">
-            <div className="absolute w-90 mx-auto z-0">
+        <div className={`w-full text-center p-3 z-0 flex flex-col items-center duration-600
+                         ${scrolled ? "-mt-0" : "mt-0"}`}>
+            <div className={`absolute w-90 mx-auto duration-600 z-0 ${scrolled ? "-mt-3" : "mt-0"}`}>
               <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-1 duration-600 ${currentId.module == 0 ? "opacity-100" : "opacity-0"}`}></div>
               <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-2 duration-600 ${currentId.module == 1 ? "opacity-100" : "opacity-0"}`}></div>
               <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-3 duration-600 ${currentId.module == 2 ? "opacity-100" : "opacity-0"}`}></div>
               <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-4 duration-600 ${currentId.module == 3 ? "opacity-100" : "opacity-0"}`}></div>
               <div className={`absolute top-0 mx-auto size-90 rounded-full z-0 back-circle-5 duration-600 ${currentId.module == 4 ? "opacity-100" : "opacity-0"}`}></div>
             </div>
-          <div className="relative pt-12 z-1">
-            <p className="font-bold">{audioInfo.module}</p>
-            <h2 className="pb-1">{audioInfo.day}</h2>
-            <p>{audioInfo.time == 0 ? "Morning" : "Evening"}</p>
+          <div className={`relative duration-600 z-1 ${scrolled ? "pt-5" : "pt-12"}`}>
+            <p className={`font-bold duration-600 overflow-hidden ${scrolled ? "h-0" : "h-6"}`}>{audioInfo.module}</p>
+            <div className={`pb-1 duration-600  flex items-center h-auto ${scrolled ? "max-h-8" : "max-h-60"}`}>
+              <h2 className={`duration-600 ${scrolled ? "text-lg! leading-6 w-55" : "leading-10 w-70"}`}>{audioInfo.day}</h2>
+            </div>
+            <p className={`duration-600 overflow-hidden ${scrolled ? "h-0" : "h-6"}`}>{audioInfo.time == 0 ? "Morning" : "Evening"}</p>
           </div>
         </div>
 
-        <div className="relative max-w-130 px-2 sm:px-7 pt-7 pb-24 border-t-4 border-white/50 overflow-y-auto scrollbar-none z-1">
+        <div className="relative max-w-130 px-2 sm:px-7 pt-7 pb-24 border-t-4 border-white/50 overflow-y-auto scrollbar-none z-1"
+             onScroll={handleScroll}>
             <p style={{fontSize: textSize + "px"}}>
               <span className="read">Welcome to Pocket Pneuma!
               <br /><br/>
@@ -572,7 +589,7 @@ export default function Listen() {
             <div className={`size-full bg-teal-4 duration-800 z-0 absolute ${(!listView && (currentId.time == 1)) ? "opacity-100" : "opacity-0"}`}></div>
             
             {/* Actual view content */}
-            <div className="p-0 sm:p-7 pt-2 sm:pt-3 sm:pt-5 grid grid-min-t gap-x-5 gap-y-1
+            <div className="p-0 sm:p-7 pt-3 sm:pt-5 grid grid-min-t gap-x-5 gap-y-2
                             min-w-0 min-h-0 max-w-full h-full
                             relative z-1">
               
@@ -604,33 +621,33 @@ export default function Listen() {
                     <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
                           aria-label="Module 1"
                           onClick={() => changeModule(0)}>
-                      <Module1Icon size={54} color={moduleId == 0 ? "#FFC03A" : "#FFFFFF"} className="p-1"/>
+                      <Module1Icon size={54} color={moduleId == 0 ? "#FFC03A" : "#00ABAB"} className="p-1"/>
                     </button>
                     <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
                             aria-label="Module 2"
                             onClick={() => changeModule(1)}>
-                      <Module2Icon size={54} color={moduleId == 1 ? "#00E78A" : "#FFFFFF"} className="p-1"/>
+                      <Module2Icon size={54} color={moduleId == 1 ? "#00E78A" : "#00ABAB"} className="p-1"/>
                     </button>
                     <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
                             aria-label="Module 3"
                             onClick={() => changeModule(2)}>
-                      <Module3Icon size={54} color={moduleId == 2 ? "#E6D3F3" : "#FFFFFF"} className="p-1"/>
+                      <Module3Icon size={54} color={moduleId == 2 ? "#E6D3F3" : "#00ABAB"} className="p-1"/>
                     </button>
                     <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
                             aria-label="Module 4"
                             onClick={() => changeModule(3)}>
-                      <Module4Icon size={54} color={moduleId == 3 ? "#4683E5" : "#FFFFFF"} className="p-1"/>
+                      <Module4Icon size={54} color={moduleId == 3 ? "#4683E5" : "#00ABAB"} className="p-1"/>
                     </button>
                     <button type="button" className={`mr-1 block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
                             aria-label="Module 5"
                             onClick={() => changeModule(4)}>
-                      <Module5Icon size={54} color={moduleId == 4 ? "#FF7988" : "#FFFFFF"} className="p-1"/>
+                      <Module5Icon size={54} color={moduleId == 4 ? "#FF7988" : "#00ABAB"} className="p-1"/>
                     </button>
 
                     <button type="button" className={`ml-auto block rounded-full cursor-pointer duration-200 hover:bg-white/25 active:bg-white/5`}
                           aria-label="Settings"
                           onClick={() => changeModule(null)}>
-                    <SettingsIcon size={54} color={moduleId == null ? "#29D6DE" : "#FFFFFF"} className="p-[.40rem]" />
+                    <SettingsIcon size={54} color={moduleId == null ? "#29D6DE" : "#00ABAB"} className="p-2" />
                   </button>
                   </div>
                 </div>
@@ -712,7 +729,7 @@ export default function Listen() {
             </div>
 
             <div className="size-full fixed top-0 left-0">            
-              <div className={`size-full fixed duration-600 ${currentId.time == 0 ? listView ? "top-0" : "top-0 sm:-top-10" : "top-50"}`}>
+              <div className={`size-full fixed duration-600 ${currentId.time == 0 ? listView ? "top-0 sm:-top-10 lg:top-0" : "top-0 sm:-top-10" : "top-50"}`}>
                 <img className="absolute bottom-10 -right-45 xl:-right-25 duration-600" src="/assets/bg/sun.svg" alt="" />
               </div>
               

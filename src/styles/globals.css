@@ -190,6 +190,10 @@ nav > a.active {
   padding-right: 5px;
 }
 
+.my-audio .rhap_volume-container {
+ justify-content: end;
+}
+
 .my-audio .rhap_volume-bar-area {
   padding-left: 2px;
 }
@@ -227,6 +231,10 @@ nav > a.active {
   width: calc(100vw - var(--spacing) * 8);
 }
 
+.my-audio .rhap_volume-bar-area {
+  display: none;
+}
+
 /* General Default */
 @media (width >= 40rem) { 
   #module-container-container-container {
@@ -238,6 +246,11 @@ nav > a.active {
     /* spacing across the screen is 5 7 20 5    7 5 */
     width: calc(100vw - var(--spacing) * 49);
   }
+
+  .my-audio .rhap_volume-bar-area {
+    display: flex;
+  }
+
  }
 
 @media (width >= 64rem) { 
