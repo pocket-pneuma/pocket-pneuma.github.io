@@ -284,7 +284,7 @@ function SettingsPanel({visible, moduleData, setCurrentId,
                     onClick={(e) => { setTextSize(18) }}>Reset</button>
           </div>
           <div className="flex items-center">
-            {/* Default is 18. Min is 12. Max is 24? */}
+            {/* Default is 18. Min is 12. Max is 32 */}
             <span className="text-[16px]">Aa</span>
             <Slider aria-label="Text size slider" color="white" className="mx-4"
                     min={16} max={32} step={1}
