@@ -10,6 +10,8 @@
         <link rel="icon" type="image/png" sizes="192x192" href="./favicon/icon-192x192.png">
         <link rel="icon" type="image/png" sizes="512x512" href="./favicon/icon-512x512.png">
 
+         <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Baloo+Chettan+2:wght@400..800&display=swap" rel="stylesheet">
@@ -18,25 +20,132 @@
     </head>
     <body>
         <nav>
-            <img id="menu-logo" src="./assets/popn-logo-small.svg" alt="Pocket Pneuma logo."/>
+            <div id="menu-title">
+                <img id="menu-logo" src="/assets/popn-logo-small.svg" alt="Pocket Pneuma logo."/>
+                <p id="title" class="baloo">Pocket Pneuma</p>
+            </div>
             <a href="/" class="active">Home</a>
+            <a href="/about.html">About</a>
         </nav>
         <main>
-            <div id="intro">
+            <section id="intro" class="container-screen flex-container">
                 <img id="intro-swirl" src="./assets/bg/bg-swirl.svg" alt=""/>
 
-                <div id="intro-content">
-                    <div id="logo-wrapper">
-                        <img id="main-logo" src="./assets/popn-logo.svg" alt="Pocket Pneuma logo."/>
-                    </div>
-                    <div>
-                        <h1>A Psychologically-Informed Prayer Support Resource</h1>
-                        <p class="large"><i>For when the spirit is willing but the brain is weak.</i></p>
-                        <br />
-                        <a class="button wide" href="https://forms.gle/UY9u6Tsic28NCt9p7" target="_blank">INTEREST FORM</a>
+                <div id="logo-wrapper" class="flex-item">
+                    <img id="main-logo" src="/assets/popn-logo.svg" alt="Pocket Pneuma logo."/>
+                </div>
+                <div class="flex-item">
+                    <h1>A Psychologically-Informed Prayer Support Resource</h1>
+                    <p class="large"><i>For when the spirit is willing but the brain is weak.</i></p>
+                    <br />
+                    <a class="button wide" href="https://forms.gle/UY9u6Tsic28NCt9p7" target="_blank">INTEREST FORM</a>
+                </div>
+            </section>
+
+            <section id="app-info" class="flex-container">
+                <img class="wave-transition" src="/assets/bg/wave.png" alt="" />
+
+                <div class="flex-item" style="max-width: 600px">
+                    <p style="font-size: 24px">
+                        Pocket Pneuma is a free app and web resource designed to support you in your devotional and prayer life.
+                    </p>
+                    <p class="baloo" style="font-size: 28px">
+                        No emails, no sign-ups, just tap and start listening!
+                    </p>
+                </div>
+
+                <div class="flex-item" style="align-self: flex-start;">
+                    <img id="preview-img" src="/assets/preview.png" alt="An image of the Pocket Pneuma app on a mobile device and a desktop computer."/>
+                </div>
+            </section>
+
+            <section id="info" class="round-transition">
+                <img id="info-sun" src="/assets/sun.svg" alt=""/>
+
+                <div>
+                    <div class="info-card">
+                        <div class="info-card-head">
+                            <h3>Mobile and Desktop</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <p>
+                                We're working on an app and web mirror to accommodate everyone. Use whichever you want, or both. You can easily update your progress on any device you use, no accounts needed.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+                <div>
+                    <div class="info-card" style="margin-left: auto">
+                        <div class="info-card-head">
+                            <h3>Just Listen</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <p>
+                                Each session is designed to teach you in two ways:
+                            </p>
+                            <p>
+                                <strong>Explicitly</strong>, by telling you things that, if you remember them, may be helpful to you.
+                            </p>
+                            <p>
+                                <strong>Implicitly</strong>, by "process as intervention," where mere participation in Pocket Pneuma provides experiential learning.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="info-card">
+                        <div class="info-card-head">
+                            <h3>A Month-long Resource</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <p>
+                                There will be two sessions a day, 10-12 minutes each, one in the morning and one in the evening. The morning sessions will give you a small task to experiment with before the evening session. 
+                                <br/><br/>
+                                Follow this pattern for 30 days of content! You can always pick back up where you left off if you lose track of time or miss a few days.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="call" class="flex-container">
+                <img class="wave-transition" src="/assets/bg/wave-dark.png" alt="" />
+
+                <div class="flex-item">
+                    <p>
+                        <i>
+                        If you feel distant from God and don't know why,
+                        <br/><br/>
+                        If you want to pray but don't know how,
+                        <br/><br/>
+                        If you feel like you're failing as a Christian and don't know what to do,
+                        </i>
+                        <br/><br/>
+                        <span class="baloo" style="font-size: 32px;">Pocket Pneuma is for you.</span>
+                    </p>
+                    <a class="button wide" style="margin: 10px auto;" href="https://forms.gle/UY9u6Tsic28NCt9p7" target="_blank">INTEREST FORM</a>
+                </div>
+                <div class="flex-item">
+                    <img src="/assets/popn-logo-solo.svg" alt="Pocket Pneuma logo."/>
+                </div>
+
+            </section>
         </main>
+
+        <script>
+            const title = document.getElementById("title");
+            title.style.opacity = 0;
+
+            document.addEventListener("scroll", () => {
+                if (window.scrollY == 0) {
+                    title.style.opacity = 0;
+                } else {
+                    title.style.opacity = 1;
+                }
+            })
+            
+        </script>
     </body>
 </html>
